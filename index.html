@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Breakout — Mini Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Breakout — Mini Game</h1>
+    <div class="hud">
+      <div>Score: <span id="score">0</span></div>
+      <div>Lives: <span id="lives">3</span></div>
+      <button id="startBtn">Start / Restart</button>
+    </div>
+    <canvas id="gameCanvas" width="800" height="500"></canvas>
+    <p class="hint">Use Left/Right arrows or A/D to move. You can also click or move the mouse on the canvas.</p>
+    <footer>Built with plain HTML, CSS & JavaScript</footer>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
