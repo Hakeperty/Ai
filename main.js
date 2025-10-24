@@ -20,7 +20,9 @@ const gameControls = document.getElementById('game-controls');
 const games = {
     snake: null,
     pong: null,
-    breakout: null
+    breakout: null,
+    tetris: null,
+    invaders: null
 };
 
 // Initialize event listeners
@@ -66,6 +68,12 @@ function startGame(gameName) {
         cancelAnimationFrame(gameLoop);
     }
 
+    // Clean up existing instance of this game (e.g., when restarting)
+    if (games[gameName] && typeof games[gameName].cleanup === 'function') {
+        games[gameName].cleanup();
+        games[gameName] = null;
+    }
+
     // Initialize and start the selected game
     switch(gameName) {
         case 'snake':
@@ -82,6 +90,16 @@ function startGame(gameName) {
             games.breakout = new BreakoutGame(canvas, ctx, updateScore, handleGameOver);
             games.breakout.start();
             gameControls.innerHTML = '<p>Use Arrow Keys (Left/Right) or Mouse to move the paddle</p>';
+            break;
+        case 'tetris':
+            games.tetris = new TetrisGame(canvas, ctx, updateScore, handleGameOver);
+            games.tetris.start();
+            gameControls.innerHTML = '<p>Controls: Left/Right to move, Up to rotate, Down to soft drop, Space for hard drop</p>';
+            break;
+        case 'invaders':
+            games.invaders = new SpaceInvadersGame(canvas, ctx, updateScore, handleGameOver);
+            games.invaders.start();
+            gameControls.innerHTML = '<p>Controls: Left/Right to move, Space to shoot</p>';
             break;
     }
 }
