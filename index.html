@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Arcade</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎮 Game Arcade</h1>
+            <p class="subtitle">Choose your game and have fun!</p>
+        </header>
+
+        <div id="menu" class="menu">
+            <div class="game-grid">
+                <div class="game-card" data-game="snake">
+                    <div class="game-icon">🐍</div>
+                    <h3>Snake</h3>
+                    <p>Classic snake game. Eat food and grow!</p>
+                    <button class="play-btn">Play</button>
+                </div>
+
+                <div class="game-card" data-game="pong">
+                    <div class="game-icon">🏓</div>
+                    <h3>Pong</h3>
+                    <p>Classic paddle game. Don't miss the ball!</p>
+                    <button class="play-btn">Play</button>
+                </div>
+
+                <div class="game-card" data-game="breakout">
+                    <div class="game-icon">🧱</div>
+                    <h3>Breakout</h3>
+                    <p>Break all the bricks with the ball!</p>
+                    <button class="play-btn">Play</button>
+                </div>
+
+                <div class="game-card" data-game="tetris">
+                    <div class="game-icon">🧩</div>
+                    <h3>Tetris</h3>
+                    <p>Stack falling blocks to clear lines!</p>
+                    <button class="play-btn">Play</button>
+                </div>
+
+                <div class="game-card" data-game="invaders">
+                    <div class="game-icon">👾</div>
+                    <h3>Space Invaders</h3>
+                    <p>Defend Earth from waves of invaders!</p>
+                    <button class="play-btn">Play</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-container" class="game-container hidden">
+            <div class="game-header">
+                <button id="back-btn" class="back-btn">← Back to Menu</button>
+                <h2 id="game-title"></h2>
+                <div id="score-display" class="score">Score: 0</div>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="game-canvas"></canvas>
+            </div>
+            <div id="game-controls" class="game-controls"></div>
+            <div id="game-over" class="game-over hidden">
+                <h2>Game Over!</h2>
+                <p id="final-score"></p>
+                <button id="restart-btn" class="restart-btn">Play Again</button>
+                <button id="menu-btn" class="menu-btn">Back to Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="games/snake.js"></script>
+    <script src="games/pong.js"></script>
+    <script src="games/breakout.js"></script>
+    <script src="games/tetris.js"></script>
+    <script src="games/space_invaders.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
